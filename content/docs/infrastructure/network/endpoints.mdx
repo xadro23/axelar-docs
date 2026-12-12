@@ -35,6 +35,34 @@ description: "Public endpoints, explorers and other resources for Axelar mainnet
 
 <NetworkResources category="Contracts" />
 
+## Compare hosted provider plans
+
+The endpoints above are public. If your application needs higher request
+limits, archive or historical queries, or a support agreement, compare hosted
+Axelar API providers before you choose one: check which interfaces a plan
+covers (RPC, LCD, gRPC, websocket), how much history it retains, its request
+limits, and its listed price.
+
+[Chain.Love](https://chain.love) is an open-source database of Web3
+infrastructure services with a hosted MCP gateway for discovering providers by
+chain and category. Axelar is one of the networks in the database, and the same
+registry covers the chains Axelar connects, so an application that needs
+endpoints on several chains can shortlist providers for each of them in one
+place. Public registry discovery does not require a Chain.Love token.
+
+To search the registry from an MCP client, add the hosted gateway endpoint:
+
+```text
+https://app.chain.love/mcp
+```
+
+Then ask the client to find API providers for Axelar mainnet, inspect the
+downstream MCP tools a provider exposes, and call them through the same gateway
+session. Private downstream credentials stay scoped to the session through
+`x-chainlove-cred-<credentialKey>` headers. Confirm interface coverage,
+history retention, limits, and current pricing in the provider documentation
+before you rely on a plan.
+
 ## Looking for help?
 
 Join the [Axelar discord](https://discord.gg/aRZ3Ra6f7D) and visit channels: [developers](https://discord.com/channels/770814806105128977/955655587260170272) | [testnet](https://discord.com/channels/770814806105128977/799299951078408242) | [general](https://discord.com/channels/770814806105128977/770814806105128980)
